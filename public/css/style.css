@@ -1,0 +1,144 @@
+*{
+     margin: 0;
+     padding: 0;
+     border: 0;
+     box-sizing: border-box;
+}
+body{
+     
+     font-family: "Plus Jakarta Sans", sans-serif !important;
+     display: flex;
+     flex-direction: column;
+     min-height: 100vh;
+}
+.container {
+     flex: 1;
+     max-width: 85% !important;
+     padding-left: 0px !important;
+     padding-right: 0px !important;
+}
+/* .container{
+     flex: 1;
+     padding: 0 24px !important;
+} */
+/* NavBar */
+
+.navbar{
+     height: 4rem;
+     padding: 0 24px;
+     background-color: white;
+}
+.fa-compass{
+     color: #fe424d;
+     font-size: 2rem;
+}
+
+.nav-link{
+     color: #222222 !important;
+}
+
+/* footer */
+
+.f-info-links a{
+     text-decoration: none;
+     color: #222222;
+}
+.f-info-links a:hover{
+     text-decoration: underline;
+     
+}
+.f-info-socials,.f-info-links,.f-info-brand {
+     width: 100%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+      
+}
+
+.f-info-socials i{
+     font-size: 1.2rem;
+     margin-right: 2rem;
+}
+
+.f-info {
+     text-align: center;
+     height: 8rem;
+     background-color: #ebebeb;
+     display: flex;
+     flex-wrap: wrap;
+     justify-content: center;
+     justify-content: space-evenly;
+     
+}
+
+/* cards */
+
+.listing-card{
+     border: none !important;
+     margin-bottom: 1rem;
+}
+
+.card-img-top{
+     height: 260px;
+     border-radius: 1rem !important;
+     width: 100% !important;
+     object-fit: cover !important;
+
+}
+
+.card-body {
+     padding-top: 8px !important;
+
+}
+.card-text {
+     font-weight: 400 !important;
+     color: #222222;
+}
+
+.listing-link {
+     text-decoration: none;
+     color: #222222;
+}
+
+/* OverLay Effect */
+
+.card-img-overlay{
+     opacity: 0;
+}
+.card-img-overlay:hover{
+     opacity: 0.2;
+     background-color: white;
+    
+}
+
+/* New Page */
+
+.add-btn{
+     border: none !important;
+     background-color: #222222 !important;
+}
+
+/* Edit Page */
+
+.edit-btn{
+     border: none !important;
+     background-color: #222222 !important;
+}
+
+/* Show Page */
+
+.show-img{
+     height: 30vh;
+}
+
+.btns{
+     display: flex;
+     justify-content: space-between;
+     margin-left: 0
+}
+
+.show-card{
+     padding-left: 0;
+     padding-right: 0;
+}
+ 
