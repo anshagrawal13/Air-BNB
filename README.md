@@ -2,10 +2,10 @@
 
 Create, explore, review and **book** places to stay.
 
-| | |
-|---|---|
-| **clients/** | React 19 + Vite + React Router (plain JavaScript) |
-| **server/** | Node.js + Express 5 + MongoDB (Mongoose), Passport sessions, Cloudinary uploads |
+|              |                                                                                 |
+| ------------ | ------------------------------------------------------------------------------- |
+| **clients/** | React 19 + Vite + React Router (plain JavaScript)                               |
+| **server/**  | Node.js + Express 5 + MongoDB (Mongoose), Passport sessions, Cloudinary uploads |
 
 The two apps are separate: each has its own `package.json`, its own dev server, and they talk over HTTP (`/api`).
 
@@ -57,20 +57,20 @@ Other frontend scripts: `npm run build` (production build into `clients/dist`) a
 
 `server/.env`
 
-| Variable | Meaning |
-|---|---|
-| `ATLASDB_URL` | MongoDB connection string |
-| `SECRET` | long random text; signs the login cookie and encrypts stored sessions |
-| `CLOUD_NAME`, `CLOUD_API_KEY`, `CLOUD_API_SECRET` | Cloudinary account (image uploads) |
-| `CLIENT_URL` | address of the React app, allowed by CORS (default `http://localhost:5173`; comma-separate several) |
-| `PORT` | default `8080` |
-| `APP_TIMEZONE` | decides what "today" is for booking dates (default `Asia/Kolkata`) |
-| `COOKIE_SAMESITE` | `lax` (default). Use `none` only if the React app and API are on different domains (needs HTTPS) |
+| Variable                                          | Meaning                                                                                             |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `ATLASDB_URL`                                     | MongoDB connection string                                                                           |
+| `SECRET`                                          | long random text; signs the login cookie and encrypts stored sessions                               |
+| `CLOUD_NAME`, `CLOUD_API_KEY`, `CLOUD_API_SECRET` | Cloudinary account (image uploads)                                                                  |
+| `CLIENT_URL`                                      | address of the React app, allowed by CORS (default `http://localhost:5173`; comma-separate several) |
+| `PORT`                                            | default `8080`                                                                                      |
+| `APP_TIMEZONE`                                    | decides what "today" is for booking dates (default `Asia/Kolkata`)                                  |
+| `COOKIE_SAMESITE`                                 | `lax` (default). Use `none` only if the React app and API are on different domains (needs HTTPS)    |
 
 `clients/.env` (optional, the default already matches the backend)
 
-| Variable | Meaning |
-|---|---|
+| Variable       | Meaning                                                                     |
+| -------------- | --------------------------------------------------------------------------- |
 | `VITE_API_URL` | where the API lives, ending in `/api` (default `http://localhost:8080/api`) |
 
 Secrets only ever live in `server/.env`. Nothing secret goes to the frontend.
@@ -108,31 +108,31 @@ MONGO_TEST_URI=mongodb://127.0.0.1:27017/wanderlust_test npm test # + API tests 
 
 **Rules**
 
-- **Dates:** check-in is *inclusive*, check-out is *exclusive*. A stay 25 to 28 Dec occupies the nights of 25, 26, 27, so another guest can check in on the 28th. Dates are plain `YYYY-MM-DD` strings. Past dates are rejected, check-out must be after check-in, maximum 30 nights.
+- **Dates:** check-in is _inclusive_, check-out is _exclusive_. A stay 25 to 28 Dec occupies the nights of 25, 26, 27, so another guest can check in on the 28th. Dates are plain `YYYY-MM-DD` strings. Past dates are rejected, check-out must be after check-in, maximum 30 nights.
 - **Price (computed only on the server, whole rupees, INR):** `nights x price per night` + listing's cleaning fee + 10% service fee. Prices sent by the browser are ignored. The price is saved on the booking, so later edits to a listing never change old bookings.
 - **No double booking:** every night of a confirmed booking is stored as its own document with a **unique index on (listing, day)**. MongoDB itself refuses a second booking of the same night, even when two requests arrive at the same instant (works on a normal single MongoDB server; no transactions needed). If any night is taken, the nights already reserved by that request are released and the guest gets a clear "just booked by someone else" message.
-- **Cancellation:** the guest can cancel before the check-in day. If at least 2 days remain it is *refund eligible*; later it is allowed but *not refund eligible*. From the check-in day on it can't be cancelled. Cancelled bookings are **kept** (history) and their nights are released.
+- **Cancellation:** the guest can cancel before the check-in day. If at least 2 days remain it is _refund eligible_; later it is allowed but _not refund eligible_. From the check-in day on it can't be cancelled. Cancelled bookings are **kept** (history) and their nights are released.
 - **Payment:** no payment provider is configured. A booking is `confirmed` (dates reserved) with `paymentStatus: "unpaid"`, and the UI says plainly that nothing is charged. "Refund eligible" records what the policy says; no money moves.
 - **Privacy:** a booking can only be opened by the guest who made it or the host who owns the listing (everyone else gets 403). Hosts see the guest's username and email; guests see the host's username. A listing with upcoming bookings can't be deleted.
 
 ## API (all under `/api`)
 
-| Method | Path | Notes |
-|---|---|---|
-| GET | `/me`, `/profile` | current user / account page data |
-| POST | `/signup`, `/login`, `/logout` | |
-| GET | `/listings` | India only. Optional `q` (title / city / state), `checkIn`, `checkOut`, `guests`, `category`, `minPrice`, `maxPrice`, `amenities` (comma list, all required), `sort` (`newest`, `price_asc`, `price_desc`), `page`, `limit` (default 12, max 48). Returns `{ listings, total, page, limit, hasMore }` |
-| GET | `/listings/meta` | Indian states and union territories, property types, amenity suggestions, popular places |
-| GET | `/listings/mine` | login required |
-| POST | `/listings` | login, multipart: `listing[...]`, `listing[image]`, `gallery` (up to 4) |
-| GET / PATCH / DELETE | `/listings/:id` | PATCH and DELETE: owner only. PATCH answers **422** `No changes detected...` when nothing actually changed |
-| GET | `/listings/:id/quote?checkIn&checkOut&guests` | price breakdown + availability |
-| POST / DELETE | `/listings/:id/reviews`, `/listings/:id/reviews/:reviewId` | login; delete: author only |
-| GET | `/bookings/policy` | currency, fees, cancellation window, server "today" |
-| POST | `/bookings` | `{listingId, checkIn, checkOut, guests}` |
-| GET | `/bookings`, `/bookings/host` | mine as guest / on my listings |
-| GET | `/bookings/:id` | guest or host only |
-| POST | `/bookings/:id/cancel` | guest only |
+| Method               | Path                                                       | Notes                                                                                                                                                                                                                                                                                                 |
+| -------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET                  | `/me`, `/profile`                                          | current user / account page data                                                                                                                                                                                                                                                                      |
+| POST                 | `/signup`, `/login`, `/logout`                             |                                                                                                                                                                                                                                                                                                       |
+| GET                  | `/listings`                                                | India only. Optional `q` (title / city / state), `checkIn`, `checkOut`, `guests`, `category`, `minPrice`, `maxPrice`, `amenities` (comma list, all required), `sort` (`newest`, `price_asc`, `price_desc`), `page`, `limit` (default 12, max 48). Returns `{ listings, total, page, limit, hasMore }` |
+| GET                  | `/listings/meta`                                           | Indian states and union territories, property types, amenity suggestions, popular places                                                                                                                                                                                                              |
+| GET                  | `/listings/mine`                                           | login required                                                                                                                                                                                                                                                                                        |
+| POST                 | `/listings`                                                | login, multipart: `listing[...]`, `listing[image]`, `gallery` (up to 4)                                                                                                                                                                                                                               |
+| GET / PATCH / DELETE | `/listings/:id`                                            | PATCH and DELETE: owner only. PATCH answers **422** `No changes detected...` when nothing actually changed                                                                                                                                                                                            |
+| GET                  | `/listings/:id/quote?checkIn&checkOut&guests`              | price breakdown + availability                                                                                                                                                                                                                                                                        |
+| POST / DELETE        | `/listings/:id/reviews`, `/listings/:id/reviews/:reviewId` | login; delete: author only                                                                                                                                                                                                                                                                            |
+| GET                  | `/bookings/policy`                                         | currency, fees, cancellation window, server "today"                                                                                                                                                                                                                                                   |
+| POST                 | `/bookings`                                                | `{listingId, checkIn, checkOut, guests}`                                                                                                                                                                                                                                                              |
+| GET                  | `/bookings`, `/bookings/host`                              | mine as guest / on my listings                                                                                                                                                                                                                                                                        |
+| GET                  | `/bookings/:id`                                            | guest or host only                                                                                                                                                                                                                                                                                    |
+| POST                 | `/bookings/:id/cancel`                                     | guest only                                                                                                                                                                                                                                                                                            |
 
 Errors always look like `{ "error": "message" }`; server errors never include stack traces.
 
@@ -146,7 +146,6 @@ Errors always look like `{ "error": "message" }`; server errors never include st
 
 Listings saved before the India update have no state or property type. They keep working and can still be opened, but they only appear in the home page search if their country is India; open the listing's Edit page and choose a state and type to complete them. Listings in other countries are hidden from search (not deleted).
 
-
 Listings created before the booking update also keep working: missing `maxGuests` counts as 4 and missing `cleaningFee` as 0. Login accounts, listings, reviews and images are unchanged.
 
-If you deploy the React app and the API on different domains, set `CLIENT_URL` on the server to the React app's address, and see `COOKIE_SAMESITE` above.
+# If you deploy the React app and the API on different domains, set `CLIENT_URL` on the server to the React app's address, and see `COOKIE_SAMESITE` above.

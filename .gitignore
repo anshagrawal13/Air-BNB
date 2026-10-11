@@ -1,5 +1,9 @@
 .env
+<<<<<<< HEAD
 node_modules/
 server/node_modules/
 clients/node_modules/
 clients/dist/
+=======
+node_modules/
+>>>>>>> origin/main
