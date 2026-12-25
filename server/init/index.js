@@ -63,23 +63,24 @@ function placeholder(listing) {
 }
 
 async function photosFor(listing, report) {
-    if (OFFLINE) return [placeholder(listing)];
-    const found = [];
-    const used = new Set();
-    for (const query of listing.imageQueries || []) {
-        try {
-            const photo = await findPhoto(query, used);
-            if (photo) {
-                found.push(photo);
-                used.add(photo.url);
-            }
-        } catch (err) {
-            report.errors.add(err.message);
-        }
-        if (found.length >= 3) break;
-    }
-    if (found.length === 0) report.placeholders.push(listing.title);
-    return found.length ? found : [placeholder(listing)];
+    const photos = [
+        "photo-1600585154340-be6161a56a0c",
+        "photo-1600607687939-ce8a6c25118c",
+        "photo-1600210492486-724fe5c67fb0",
+        "photo-1600566753086-00f18fb6b3ea",
+        "photo-1600047509807-ba8f99d2cdde",
+        "photo-1600566753190-17f0baa2a6c3",
+        "photo-1600573472550-8090b5e0745e"
+    ];
+
+    const index = Math.abs(
+        [...listing.title].reduce((sum, char) => sum + char.charCodeAt(0), 0)
+    ) % photos.length;
+
+    return [{
+        url: `https://images.unsplash.com/${photos[index]}?auto=format&fit=crop&w=1200&q=80`,
+        filename: photos[index]
+    }];
 }
 
 async function ensureHost() {
